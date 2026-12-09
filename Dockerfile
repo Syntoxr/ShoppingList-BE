@@ -1,7 +1,7 @@
 
 #Dockerfile of ShoppingList - backend
 #Use official node image as the base image
-FROM node:16-alpine as build
+FROM node:26-alpine as build
 
 # Set the working directory
 WORKDIR /usr/local/server
@@ -34,7 +34,7 @@ COPY package*.json ./
 RUN npm install --omit=dev
 
 #Copy build output
-COPY --from=build /usr/local/server/dist/ /usr/local/server/
+COPY --from=build /usr/local/server/dist/ /usr/local/server/dist/
 
 EXPOSE 8080
 

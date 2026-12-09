@@ -1,9 +1,8 @@
-import auth from "basic-auth";
+import { parse as parseBasicAuth } from "basic-auth";
 import type { Request, Response, NextFunction } from "express";
-import type { Socket } from "socket.io";
+import type { ExtendedError, Socket } from "socket.io";
 import { verify } from "jsonwebtoken";
 import { envUsers, tokenSecret } from "./variables";
-import { ExtendedError } from "socket.io/dist/namespace";
 
 // get users from environment
 
@@ -19,7 +18,7 @@ if (envUsers.length === 0) {
 }
 
 export function mwBasicAuth(req: Request, res: Response, next: NextFunction) {
-  const clientUser = auth(req);
+  const clientUser = parseBasicAuth(req.headers.authorization ?? "");
 
   const matchedUser = envUsers.find((registeredUser) => {
     return (
