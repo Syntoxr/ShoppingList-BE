@@ -22,7 +22,7 @@ COPY src/ src/
 RUN npm run build
 
 
-FROM node:16-alpine
+FROM node:26-alpine
 
 # Set the working directory
 WORKDIR /usr/local/server
